@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nuestra Boda | Jael & Iván</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background-color: #F8F5F0;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .visible {
+            opacity: 1 !important;
+        }
+        
+        @keyframes pulse-gold {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        .btn-pulse {
+            animation: pulse-gold 2s infinite;
+        }
+
+        .bg-canvas {
+            background-color: #fdfcfb;
+            background-image: url("https://www.transparenttextures.com/patterns/linen.png");
+        }
+
+        #entry-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #F8F5F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+            pointer-events: all;
+        }
+
+        #entry-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .divider {
+            height: 1px;
+            width: 80px;
+            background: linear-gradient(to right, transparent, #C5A059, transparent);
+            margin: 20px auto;
+        }
+
+        .music-btn {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 9998;
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #C5A059;
+            backdrop-filter: blur(6px);
+        }
+
+        .music-btn.show {
+            display: flex;
+        }
+
+        .music-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .music-btn.playing svg {
+            animation: spin 3.5s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-[#4A4A4A] overflow-x-hidden">
+
+    <!-- Audio -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio HTML5.
+    </audio>
+
+    <!-- Botón flotante para pausar/reproducir -->
+    <button id="music-toggle" class="music-btn" aria-label="Controlar música">
+        <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+        </svg>
+    </button>
+
+    <!-- Pantalla de Bienvenida -->
+    <div id="entry-overlay">
+        <div class="text-center px-6">
+            <h1 class="font-script text-7xl text-[#C5A059] mb-4">Jael & Iván</h1>
+            <p class="font-serif tracking-[0.4em] text-[10px] text-gray-400 uppercase mb-12">Nuestra Boda</p>
+            
+            <button id="open-btn" class="btn-pulse px-12 py-5 border border-[#C5A059] text-[#C5A059] font-serif tracking-[0.2em] uppercase rounded-full bg-white shadow-xl active:scale-95 transition-all outline-none">
+                Abrir Invitación
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main id="main-content" class="fade-in max-w-md mx-auto min-h-screen bg-white shadow-2xl relative bg-canvas">
+        
+        <!-- Portada Principal -->
+        <section class="py-24 px-10 text-center">
+            <p class="font-serif tracking-[0.3em] text-[11px] text-gray-400 uppercase mb-8">Nuestra Historia</p>
+            <h1 class="font-script text-8xl text-[#C5A059]">Jael</h1>
+            <p class="font-serif text-3xl text-gray-300 my-4 italic">&</p>
+            <h1 class="font-script text-8xl text-[#C5A059]">Iván</h1>
+            
+            <!-- Versículo Bíblico -->
+            <div class="pt-12 border-t border-[#E8D5A5]/40 w-48 mx-auto mt-8">
+                <p class="font-serif italic text-lg text-[#4A4A4A] leading-relaxed">
+                    "El amor jamás se extingue..."
+                </p>
+                <p class="font-serif text-[10px] uppercase tracking-widest text-gray-400 mt-2">
+                    1 Corintios 13:8
+                </p>
+            </div>
+        </section>
+
+        <!-- Información del Evento -->
+        <section class="py-16 px-8 bg-[#FAF8F5]/50 border-y border-[#E8D5A5]/20">
+            <div class="text-center space-y-10">
+                <div class="space-y-3">
+                    <p class="font-serif text-xl uppercase tracking-[0.3em]">Domingo</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="h-[1px] w-8 bg-[#C5A059]"></div>
+                        <p class="font-serif text-7xl text-[#C5A059]">21</p>
+                        <div class="h-[1px] w-8 bg-[#C5A059]"></div>
+                    </div>
+                    <p class="font-serif text-xl uppercase tracking-[0.3em]">Junio, 2026</p>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-2">15:00 Horas</p>
+                </div>
+                
+                <div class="pt-4">
+                    <h2 class="font-serif text-lg text-[#C5A059] uppercase tracking-[0.2em] mb-4 text-center">Lugar de Recepción</h2>
+                    <p class="text-sm font-light leading-relaxed text-center">
+                        <strong class="block text-gray-800 mb-1 text-base">Exhacienda Los Ángeles</strong>
+                        Calzada José Vasconcelos 480<br>
+                        Torreón, Coahuila
+                    </p>
+                    
+                    <div class="mt-10">
+                        <a href="https://maps.app.goo.gl/EBtTgRtHrTHMrWo66" 
+                           target="_blank" 
+                           class="inline-block px-12 py-4 bg-[#C5A059] text-white text-[10px] uppercase tracking-[0.2em] rounded-full shadow-lg font-bold hover:bg-[#B48F48] transition-colors">
+                            Ver Mapa y Ubicación
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confirmación de Asistencia -->
+        <section class="py-20 px-10 text-center">
+            <h3 class="font-serif text-sm uppercase tracking-widest text-[#C5A059] mb-4">¿Nos acompañas?</h3>
+            <p class="text-[11px] text-gray-500 mb-8 px-4">Por favor, confírmanos tu asistencia antes del 1 de Junio para tener todo listo.</p>
+            
+            <a href="https://wa.me/528701505010?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Jael%20e%20Iván" 
+               target="_blank" 
+               class="inline-flex items-center gap-2 border border-[#C5A059] text-[#C5A059] px-8 py-3 rounded-full text-[10px] uppercase tracking-widest hover:bg-[#C5A059] hover:text-white transition-all">
+                Confirmar vía WhatsApp
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-24 text-center bg-[#F8F5F0]/30">
+            <p class="font-script text-6xl text-[#C5A059]">¡Te esperamos!</p>
+            <div class="divider"></div>
+            <p class="font-serif text-[9px] uppercase tracking-[0.5em] mt-4 opacity-50">Jael & Iván • 2026</p>
+        </footer>
+    </main>
+
+    <script>
+        const openBtn = document.getElementById('open-btn');
+        const overlay = document.getElementById('entry-overlay');
+        const mainContent = document.getElementById('main-content');
+        const audio = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+
+        let isPlaying = false;
+        let hasStarted = false;
+
+        function fadeInAudio(targetVolume = 0.45) {
+            audio.volume = 0;
+            audio.play().then(() => {
+                isPlaying = true;
+                musicToggle.classList.add('playing');
+
+                let vol = 0;
+                const step = 0.05;
+                const interval = setInterval(() => {
+                    vol = Math.min(vol + step, targetVolume);
+                    audio.volume = vol;
+
+                    if (vol >= targetVolume) {
+                        clearInterval(interval);
+                    }
+                }, 180);
+            }).catch((err) => {
+                console.log('No se pudo reproducir el audio:', err);
+                isPlaying = false;
+                musicToggle.classList.remove('playing');
+            });
+        }
+
+        openBtn.addEventListener('click', function() {
+            overlay.classList.add('hidden-overlay');
+            mainContent.classList.add('visible');
+            musicToggle.classList.add('show');
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            if (!hasStarted) {
+                fadeInAudio();
+                hasStarted = true;
+            }
+        });
+
+        musicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                musicToggle.classList.remove('playing');
+            } else {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicToggle.classList.add('playing');
+                }).catch((err) => {
+                    console.log('No se pudo reanudar el audio:', err);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+<!-- Dummy change --> 
